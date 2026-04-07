@@ -125,30 +125,29 @@
         import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // --- ตั้งค่า Firebase ตรงนี้ ---
-        let firebaseConfig = null;
+        let firebaseConfig = {
+            apiKey: "AIzaSyDnawFy5prH0bPLNbJGH4uCB9Qnu2olNbo",
+            authDomain: "museumapp-c49a8.firebaseapp.com",
+            projectId: "museumapp-c49a8",
+            storageBucket: "museumapp-c49a8.firebasestorage.app",
+            messagingSenderId: "246960041791",
+            appId: "1:246960041791:web:78911e60ff746a97ab6d8a"
+        };
+        
         let appId = "my-library-app";
 
         try {
             if (typeof __firebase_config !== 'undefined') {
-                firebaseConfig = JSON.parse(__firebase_config);
-                appId = typeof __app_id !== 'undefined' ? __app_id : appId;
+                // ถ้าอยู่ใน Canvas ของ AI ให้ใช้ค่าระบบเดิม (ถ้ามี)
+                const sysConfig = JSON.parse(__firebase_config);
+                if (sysConfig) {
+                    firebaseConfig = sysConfig;
+                    appId = typeof __app_id !== 'undefined' ? __app_id : appId;
+                }
             }
         } catch (e) {}
 
-        // *** เมื่อได้ Config จากเว็บ Firebase แล้ว ให้เอามาวางทับส่วนนี้ครับ ***
-        if (!firebaseConfig) {
-            /* firebaseConfig = {
-                apiKey: "YOUR_API_KEY",
-                authDomain: "YOUR_PROJECT.firebaseapp.com",
-                projectId: "YOUR_PROJECT_ID",
-                storageBucket: "YOUR_PROJECT.appspot.com",
-                messagingSenderId: "...",
-                appId: "..."
-            };
-            */
-        }
-
-        if (!firebaseConfig) {
+        if (!firebaseConfig.apiKey || firebaseConfig.apiKey.includes("YOUR_API_KEY")) {
             document.getElementById('loader-icon').classList.add('hidden');
             document.getElementById('loader-text').innerText = "รอการตั้งค่า Firebase...";
             document.getElementById('setup-instruction').classList.remove('hidden');
